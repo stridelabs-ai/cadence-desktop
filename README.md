@@ -67,7 +67,6 @@ A package installed this way does not update with `apt upgrade`.
 
 ### Arch Linux and Omarchy (x86_64)
 
-Arch Linux / Omarchy packages ship starting with the next release after `v0.1.0`.
 Cadence Desktop is published to the StrideLabs pacman repository
 (`pkgs.stridelabs.ai`). The package is built for **x86_64 only**. Add the
 repository once (the same on Omarchy and plain Arch):
