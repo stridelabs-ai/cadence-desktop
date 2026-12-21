@@ -5,9 +5,10 @@ for [Cadence](https://cadence.stridelabs.ai). It shows today's planned run, the
 next runs and recent runs at a glance; "Open Cadence" takes you to the web app.
 
 This repository holds only release files: the GitHub Releases (a signed,
-notarized macOS `.dmg` and a Linux `.deb`) and the Sparkle update feed for the
-macOS app (`macos/appcast.xml`). The source code is private, and its release
-workflow publishes each release here.
+notarized macOS `.dmg`, a Debian/Ubuntu `.deb`, and an Arch Linux
+`.pkg.tar.zst`) and the Sparkle update feed for the macOS app
+(`macos/appcast.xml`). The source code is private, and its release workflow
+publishes each release here.
 
 The latest release is on the [Releases](https://github.com/stridelabs-ai/cadence-desktop/releases/latest)
 page; [v0.1.0](https://github.com/stridelabs-ai/cadence-desktop/releases/tag/v0.1.0) was the first.
@@ -64,6 +65,54 @@ sudo apt install "./cadence-desktop_${VERSION}_amd64.deb"
 
 A package installed this way does not update with `apt upgrade`.
 
+### Arch Linux and Omarchy (x86_64)
+
+Arch Linux / Omarchy packages ship starting with the next release after `v0.1.0`.
+Cadence Desktop is published to the StrideLabs pacman repository
+(`pkgs.stridelabs.ai`). The package is built for **x86_64 only**. Add the
+repository once (the same on Omarchy and plain Arch):
+
+```sh
+KEY=$(curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc)
+printf '%s\n' "$KEY" | sudo pacman-key --add -
+FPR=$(printf '%s\n' "$KEY" | gpg --show-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }')
+sudo pacman-key --lsign-key "$FPR"
+printf '[stridelabs]\nServer = https://pkgs.stridelabs.ai/arch/$arch\n' | \
+  sudo tee /etc/pacman.d/stridelabs.conf >/dev/null
+grep -qxF 'Include = /etc/pacman.d/stridelabs.conf' /etc/pacman.conf || \
+  printf '\nInclude = /etc/pacman.d/stridelabs.conf\n' | sudo tee -a /etc/pacman.conf >/dev/null
+```
+
+Then install it on **Omarchy** (answer yes when `omarchy update` asks to
+continue so the new repository database is synced first):
+
+```sh
+omarchy update && omarchy pkg add cadence-desktop
+```
+
+Or on **plain Arch**:
+
+```sh
+sudo pacman -Syu cadence-desktop
+```
+
+Launch **Cadence** from your app menu (or run `cadence-desktop`). It lives in
+the panel's tray; click the owl and choose **Sign in…**. See
+[apt-charliek](https://github.com/charliek/apt-charliek#arch-linux--omarchy-pkgsstridelabsai)
+for how to keep the repository across Omarchy channel changes.
+
+Without the pacman repository, download the `.pkg.tar.zst` from
+[Releases](https://github.com/stridelabs-ai/cadence-desktop/releases) and
+install it with pacman:
+
+```sh
+VERSION="<version from the Releases page>"
+curl -fLO "https://github.com/stridelabs-ai/cadence-desktop/releases/download/v${VERSION}/cadence-desktop-${VERSION}-1-x86_64.pkg.tar.zst"
+sudo pacman -U "./cadence-desktop-${VERSION}-1-x86_64.pkg.tar.zst"
+```
+
+A package installed this way does not update with `omarchy update` or `pacman -Syu`.
+
 ## Updates
 
 **macOS:** right-click the owl in the menu bar and choose **Check for
@@ -71,16 +120,22 @@ Updates…**. The app does not check for updates by itself; nothing is
 downloaded until you ask. Updates come from this repository's feed, and the
 app verifies each update's signature before installing it.
 
-**Linux:** updates arrive with your other packages:
+**Linux (Ubuntu / Pop!_OS):** updates arrive with your other packages:
 
 ```sh
 sudo apt update && sudo apt upgrade
 ```
 
-If Cadence ever says this version is out of date, update it as above.
+**Linux (Arch / Omarchy):** run `omarchy update` on Omarchy, or
+`sudo pacman -Syu` on plain Arch.
+
+If Cadence ever says this version is out of date, update it as above (or, if you
+installed a `.deb` or `.pkg.tar.zst` directly without the repository, download
+the newer release asset and install it the same way).
 
 Release candidates (`vX.Y.Z-rcN`) are GitHub prereleases. They are never
-offered by **Check for Updates…** or the apt repository.
+offered by **Check for Updates…**, the apt repository, or the pacman
+repository.
 
 ## Privacy
 
@@ -115,7 +170,8 @@ Choose **Sign out** first, so the sign-in token is revoked.
 
 - **macOS:** quit Cadence from its menu and move it from Applications to the
   Trash.
-- **Linux:** quit Cadence from its menu, then run `sudo apt remove cadence-desktop`.
+- **Linux (Ubuntu / Pop!_OS):** quit Cadence from its menu, then run `sudo apt remove cadence-desktop`.
+- **Linux (Arch / Omarchy):** quit Cadence from its menu, then run `omarchy pkg drop cadence-desktop` (or `sudo pacman -Rns cadence-desktop` on plain Arch).
 
 ## Licence
 
