@@ -73,14 +73,15 @@ Cadence Desktop is published to the StrideLabs pacman repository
 repository once (the same on Omarchy and plain Arch):
 
 ```sh
-KEY=$(curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc)
-printf '%s\n' "$KEY" | sudo pacman-key --add -
-FPR=$(printf '%s\n' "$KEY" | gpg --show-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }')
-sudo pacman-key --lsign-key "$FPR"
-printf '[stridelabs]\nServer = https://pkgs.stridelabs.ai/arch/$arch\n' | \
-  sudo tee /etc/pacman.d/stridelabs.conf >/dev/null
-grep -qxF 'Include = /etc/pacman.d/stridelabs.conf' /etc/pacman.conf || \
-  printf '\nInclude = /etc/pacman.d/stridelabs.conf\n' | sudo tee -a /etc/pacman.conf >/dev/null
+KEY=$(curl -fsSL https://pkgs.stridelabs.ai/pubkey.asc) && \
+  printf '%s\n' "$KEY" | sudo pacman-key --add - && \
+  FPR=$(printf '%s\n' "$KEY" | gpg --show-keys --with-colons | awk -F: '/^fpr:/ { print $10; exit }') && \
+  [ -n "$FPR" ] && \
+  sudo pacman-key --lsign-key "$FPR" && \
+  printf '[stridelabs]\nServer = https://pkgs.stridelabs.ai/arch/$arch\n' | \
+    sudo tee /etc/pacman.d/stridelabs.conf >/dev/null && \
+  { grep -qxF 'Include = /etc/pacman.d/stridelabs.conf' /etc/pacman.conf || \
+    printf '\nInclude = /etc/pacman.d/stridelabs.conf\n' | sudo tee -a /etc/pacman.conf >/dev/null; }
 ```
 
 Then install it on **Omarchy** (answer yes when `omarchy update` asks to
