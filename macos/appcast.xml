@@ -19,5 +19,12 @@
       <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
       <enclosure url="https://github.com/stridelabs-ai/cadence-desktop/releases/download/v0.1.1/Cadence-0.1.1.dmg" type="application/octet-stream" sparkle:edSignature="H0/pxbB4mw54UFijzSj1fg8yz0g2swEtUqM4voIunL1/j48K6APq9z2DeDq/N+FP9p5uIhRnDn4iHb57yI/4AQ==" length="10628076" />
     </item>
+    <item>
+      <title>Cadence 0.1.2</title>
+      <pubDate>Tue, 22 Dec 2026 02:44:20 +0000</pubDate>
+      <sparkle:version>0.1.2</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <enclosure url="https://github.com/stridelabs-ai/cadence-desktop/releases/download/v0.1.2/Cadence-0.1.2.dmg" type="application/octet-stream" sparkle:edSignature="bylxQBT5CKxC711s7KUg8XVQKRuwUGG0iHA7NkH/5851LckQ3huFMnc50pabgOivI6uNkOU7MDid3iE9H3vWCA==" length="10629518" />
+    </item>
   </channel>
 </rss>
